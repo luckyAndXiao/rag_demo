@@ -1,0 +1,47 @@
+# RAG系统配置文件
+
+# 嵌入模型配置
+embedding:
+  provider: "ollama"  # "huggingface" 或 "ollama"
+  model_name: "lrs33/bce-embedding-base_v1:latest"  # Ollama模型名称，如 "lrs33/bce-embedding-base_v1:latest" 或 "mxbai-embed-large:latest"
+  device: "cuda"  # 或 "cuda" 如果有GPU (仅用于huggingface)
+  normalize_embeddings: true
+  base_url: "http://localhost:11434"  # Ollama服务地址
+
+# 文档处理配置
+document:
+  chunk_size: 1000  # 文档分块大小（字符数）
+  chunk_overlap: 200  # 分块重叠大小
+  separators: ["\n\n", "\n", " ", ""]  # 分块分隔符
+
+# 向量数据库配置
+vector_store:
+  type: "chroma"  # 或 "faiss"
+  persist_directory: "./vector_db"  # 持久化目录
+  collection_name: "rag_documents"
+
+# LLM配置
+llm:
+  provider: "ollama"  # "openai", "ollama", 或 "local"
+  model_name: "qwen2:7b"  # Ollama模型名称，如 "qwq:32b", "qwen2.5:14b", "llama3:latest" 等
+  temperature: 0.7
+  max_tokens: 1000  # 生成文本的最大长度
+  api_key: ""  # OpenAI API密钥（仅用于openai provider）
+  base_url: "http://localhost:11434"  # Ollama服务地址
+
+# 检索配置
+retrieval:
+  top_k: 4  # 检索相关文档数量
+  similarity_threshold: 0.7  # 相似度阈值
+
+# 提示词模板
+prompt_template: |
+  基于以下上下文信息回答问题。如果上下文中没有相关信息，请说明你不知道答案。
+  
+  上下文：
+  {context}
+  
+  问题：{question}
+  
+  回答：
+

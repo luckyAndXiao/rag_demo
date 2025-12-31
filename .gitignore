@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# 向量数据库
+vector_db/
+*.faiss
+*.pkl
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 配置文件中的敏感信息
+config.local.yaml
+
+# 日志
+*.log
+
+# 数据文件（可选，根据需要调整）
+# data/
+
