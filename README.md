@@ -4,12 +4,11 @@
 
 ## 功能特性
 
-- 📄 多格式文档加载（支持TXT、PDF、DOCX）
-- 🔍 向量化嵌入（支持多种嵌入模型）
-- 💾 向量数据库存储和检索（支持Chroma和FAISS）
-- 🤖 LLM生成（支持OpenAI API、Ollama和本地模型）
-- 🎯 完整的RAG流程演示
-- 🛡️ 修复了ChromaDB telemetry报错和top_k警告问题
+-  多格式文档加载（支持TXT、PDF、DOCX）
+-  向量化嵌入（支持多种嵌入模型）
+-  向量数据库存储和检索（支持Chroma和FAISS）
+-  LLM生成（支持OpenAI API、Ollama和本地模型）
+-  完整的RAG流程演示
 
 ## 项目结构
 
